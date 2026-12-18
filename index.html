@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090914" />
+  <meta name="description" content="theGOD — Student, developer, and creator. Antisocial • Introvert • Misanthropist." />
+  <title>theGOD — Digital Sanctuary</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #090914; --panel: rgba(19, 19, 39, .72); --line: rgba(173, 164, 255, .16);
+      --text: #f4f2ff; --muted: #a5a1bd; --purple: #9b7bff; --blue: #5c9dff;
+      --mono: "DM Mono", monospace; --sans: "Manrope", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--text); font-family: var(--sans); background: var(--bg);
+      background-image: radial-gradient(ellipse at 12% 8%, rgba(111, 67, 218, .19), transparent 34%),
+        radial-gradient(ellipse at 88% 18%, rgba(37, 109, 219, .16), transparent 31%),
+        linear-gradient(180deg, #090914 0%, #0b0b19 52%, #090914 100%);
+      min-height: 100vh; overflow-x: hidden;
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; opacity: .12; z-index: -1;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E");
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1120px, calc(100% - 44px)); margin: 0 auto; }
+    .nav { height: 82px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { font-size: 1.12rem; font-weight: 800; letter-spacing: -.06em; }
+    .brand span { color: var(--purple); }
+    .nav-links { display: flex; gap: 28px; color: var(--muted); font-size: .82rem; }
+    .nav-links a:hover { color: white; }
+    .menu { display: none; border: 1px solid var(--line); background: transparent; color: white; border-radius: 12px; padding: 9px 12px; }
+    .hero { min-height: 690px; display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: 50px; padding: 55px 0 100px; }
+    .eyebrow { color: #b6a6ff; font: .72rem var(--mono); letter-spacing: .16em; text-transform: uppercase; }
+    h1 { font-size: clamp(3.6rem, 8vw, 7.2rem); line-height: .94; letter-spacing: -.085em; margin: 22px 0 20px; }
+    h1 .gradient { background: linear-gradient(100deg, #f7f4ff 5%, #b59aff 48%, #70b5ff 95%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .tagline { color: #d3cdea; font-size: clamp(.95rem, 1.6vw, 1.12rem); letter-spacing: .02em; }
+    .intro { max-width: 560px; color: var(--muted); line-height: 1.85; margin: 22px 0 30px; font-size: .96rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn { display: inline-flex; align-items: center; gap: 10px; padding: 13px 19px; border-radius: 12px; font-size: .84rem; font-weight: 700; transition: .25s ease; }
+    .primary { background: linear-gradient(110deg, #8c65f5, #4d8de9); box-shadow: 0 10px 35px rgba(112, 91, 240, .25); }
+    .primary:hover { transform: translateY(-3px); box-shadow: 0 14px 42px rgba(112, 91, 240, .38); }
+    .secondary { border: 1px solid var(--line); background: rgba(255,255,255,.025); color: #ddd8f4; }
+    .secondary:hover { border-color: rgba(173,164,255,.5); transform: translateY(-3px); }
+    .visual { position: relative; min-height: 440px; display: grid; place-items: center; }
+    .orb { width: min(360px, 75vw); aspect-ratio: 1; border-radius: 50%; position: relative;
+      background: radial-gradient(circle at 35% 28%, rgba(183,151,255,.42), transparent 28%),
+        radial-gradient(circle at 70% 65%, rgba(64,145,255,.3), transparent 34%),
+        linear-gradient(145deg, rgba(112,77,220,.18), rgba(35,90,170,.08));
+      border: 1px solid rgba(177,161,255,.22); box-shadow: 0 0 90px rgba(110,78,220,.16), inset 0 0 65px rgba(116,99,255,.1);
+      animation: float 7s ease-in-out infinite;
+    }
+    .orb::before, .orb::after { content:""; position:absolute; inset: 11%; border-radius:50%; border:1px solid rgba(173,164,255,.24); transform: rotateX(68deg) rotateZ(-24deg); }
+    .orb::after { inset: -4%; transform: rotateX(68deg) rotateZ(42deg); border-color: rgba(95,164,255,.2); }
+    .sigil { position:absolute; inset:0; display:grid; place-items:center; font-size:7.2rem; font-weight:800; letter-spacing:-.12em; color:rgba(245,241,255,.9); text-shadow:0 0 55px rgba(160,126,255,.8); }
+    .float-card { position:absolute; padding:13px 16px; border:1px solid var(--line); background:rgba(15,15,33,.8); backdrop-filter:blur(14px); border-radius:14px; font: .68rem var(--mono); color:#c6c1df; box-shadow:0 18px 55px rgba(0,0,0,.25); }
+    .float-card.one { top: 15%; right: -1%; } .float-card.two { bottom: 14%; left: -2%; }
+    .dot { display:inline-block; width:6px; height:6px; border-radius:50%; background:#8e78ff; margin-right:8px; box-shadow:0 0 12px #8e78ff; }
+    section { padding: 90px 0; }
+    .section-head { display:flex; align-items:end; justify-content:space-between; gap:25px; margin-bottom:34px; }
+    .section-head h2 { font-size: clamp(2rem, 4vw, 3.1rem); letter-spacing:-.07em; margin:10px 0 0; }
+    .section-head p { color:var(--muted); max-width:390px; line-height:1.7; font-size:.88rem; margin:0; }
+    .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+    .card { padding:25px; border:1px solid var(--line); background:linear-gradient(145deg, rgba(24,23,48,.78), rgba(13,14,29,.72)); border-radius:18px; min-height:190px; transition:.25s; }
+    .card:hover { transform:translateY(-5px); border-color:rgba(166,145,255,.42); box-shadow:0 20px 50px rgba(0,0,0,.2); }
+    .card-icon { width:38px; height:38px; display:grid; place-items:center; border-radius:12px; color:#c6b4ff; background:rgba(145,112,255,.13); margin-bottom:20px; font-size:1.1rem; }
+    .card h3 { margin:0 0 9px; font-size:1rem; }
+    .card p { color:var(--muted); line-height:1.7; font-size:.84rem; margin:0; }
+    .about { display:grid; grid-template-columns:.8fr 1.2fr; gap:50px; align-items:center; }
+    .profile-placeholder { min-height:330px; border-radius:22px; border:1px dashed rgba(170,154,255,.35); background:radial-gradient(circle at 50% 40%,rgba(127,94,245,.2),transparent 45%),rgba(22,20,43,.5); display:grid; place-items:center; text-align:center; padding:25px; }
+    .avatar { width:100px; height:100px; border-radius:50%; margin:0 auto 18px; display:grid; place-items:center; font-size:2.3rem; font-weight:800; background:linear-gradient(145deg,#8e6af2,#398fdf); box-shadow:0 0 55px rgba(115,94,240,.28); }
+    .profile-placeholder small { color:var(--muted); font: .68rem var(--mono); }
+    .about-copy p { color:var(--muted); line-height:1.9; font-size:.92rem; }
+    .chips { display:flex; flex-wrap:wrap; gap:9px; margin-top:22px; }
+    .chip { padding:8px 12px; border:1px solid var(--line); border-radius:9px; color:#d1cbed; font: .68rem var(--mono); }
+    .project { min-height:220px; display:flex; flex-direction:column; justify-content:space-between; }
+    .project .number { color:#8e83b8; font: .72rem var(--mono); }
+    .project .soon { color:#9f91d7; font: .68rem var(--mono); }
+    .contact-panel { border:1px solid var(--line); border-radius:22px; padding:clamp(26px,5vw,55px); background:radial-gradient(ellipse at 90% 10%,rgba(76,127,232,.15),transparent 42%),linear-gradient(135deg,rgba(33,25,65,.72),rgba(13,15,31,.8)); display:flex; justify-content:space-between; align-items:center; gap:25px; }
+    .contact-panel h2 { font-size:clamp(2rem,4vw,3.3rem); letter-spacing:-.07em; margin:10px 0; }
+    .contact-panel p { color:var(--muted); margin:0; line-height:1.7; }
+    footer { padding:30px 0 42px; border-top:1px solid rgba(173,164,255,.1); color:#77738e; font: .68rem var(--mono); display:flex; justify-content:space-between; gap:15px; }
+    .reveal { opacity:0; transform:translateY(22px); transition:opacity .7s ease,transform .7s ease; }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+    @keyframes float { 0%,100%{transform:translateY(0) rotate(-3deg)} 50%{transform:translateY(-16px) rotate(3deg)} }
+    @media(max-width:800px) {
+      .hero { grid-template-columns:1fr; padding-top:45px; gap:10px; min-height:auto; }
+      .visual { min-height:370px; } .orb { width:270px; }
+      .grid { grid-template-columns:1fr 1fr; } .about { grid-template-columns:1fr; gap:28px; }
+      .profile-placeholder { min-height:260px; } .section-head { display:block; } .section-head p { margin-top:14px; }
+    }
+    @media(max-width:560px) {
+      .wrap { width:min(100% - 32px,1120px); } .nav { height:70px; }
+      .nav-links { display:none; position:absolute; top:62px; right:16px; left:16px; padding:18px; flex-direction:column; gap:18px; border:1px solid var(--line); border-radius:14px; background:#111126; z-index:5; }
+      .nav-links.open { display:flex; } .menu { display:block; }
+      .hero { padding:48px 0 55px; } h1 { font-size:clamp(3.7rem,18vw,5.4rem); }
+      .visual { min-height:310px; } .orb { width:225px; } .sigil { font-size:5.4rem; }
+      .float-card.one { right:0; } .float-card.two { left:0; }
+      section { padding:65px 0; } .grid { grid-template-columns:1fr; }
+      .contact-panel { align-items:flex-start; flex-direction:column; }
+      footer { flex-direction:column; }
+    }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; animation:none!important; transition:none!important; } .reveal { opacity:1; transform:none; } }
+  </style>
+</head>
+<body>
+  <header class="wrap nav">
+    <a class="brand" href="#home">the<span>GOD</span>.</a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#about">About</a><a href="#skills">Skills</a><a href="#work">Projects</a><a href="#contact">Contact</a>
+    </nav>
+    <button class="menu" id="menuBtn" aria-label="Toggle navigation">Menu</button>
+  </header>
+
+  <main>
+    <div class="wrap hero" id="home">
+      <div class="reveal">
+        <div class="eyebrow"><span class="dot"></span> Independent mind · Digital space</div>
+        <h1>I'm <span class="gradient">theGOD.</span></h1>
+        <div class="tagline">Antisocial <span style="color:#77708f">•</span> Introvert <span style="color:#77708f">•</span> Misanthropist</div>
+        <p class="intro">A student and developer building quietly, learning constantly, and creating on my own terms. Welcome to my corner of the internet — no noise, just ideas and work.</p>
+        <div class="actions">
+          <a class="btn primary" href="#work">Explore my work <span>↗</span></a>
+          <a class="btn secondary" href="#contact">Get in touch</a>
+        </div>
+      </div>
+      <div class="visual reveal" aria-label="Abstract purple and blue glowing orb">
+        <div class="orb"><div class="sigil">G.</div></div>
+        <div class="float-card one"><span class="dot"></span> BUILDING IN SILENCE</div>
+        <div class="float-card two">STATUS // <span style="color:#9d8aff">CREATING</span></div>
+      </div>
+    </div>
+
+    <section id="about">
+      <div class="wrap about">
+        <div class="profile-placeholder reveal">
+          <div><div class="avatar">G</div><strong>Profile image coming soon</strong><br><small>YOUR PHOTO CAN GO HERE</small></div>
+        </div>
+        <div class="about-copy reveal">
+          <div class="eyebrow">01 / About me</div>
+          <h2 style="font-size:clamp(2rem,4vw,3.1rem);letter-spacing:-.07em;margin:12px 0">Quiet presence.<br><span style="color:#a994ff">Loud ideas.</span></h2>
+          <p>I'm <strong>theGOD</strong> — a student and developer with a preference for independent thinking and meaningful work. I enjoy exploring technology, solving problems, and turning curiosity into things people can use.</p>
+          <p>This site is my personal space: a place to share what I'm learning, the projects I'm building, and the direction I'm heading.</p>
+          <div class="chips"><span class="chip">STUDENT</span><span class="chip">DEVELOPER</span><span class="chip">LEARNER</span><span class="chip">CREATOR</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="wrap">
+        <div class="section-head reveal"><div><div class="eyebrow">02 / What I do</div><h2>Curiosity into capability.</h2></div><p>A growing toolkit for building useful, thoughtful digital experiences. Add your actual technologies as you develop your skills.</p></div>
+        <div class="grid">
+          <article class="card reveal"><div class="card-icon">⌘</div><h3>Development</h3><p>Web development, programming fundamentals, and learning how the pieces of the digital world fit together.</p></article>
+          <article class="card reveal"><div class="card-icon">◇</div><h3>Creative thinking</h3><p>Exploring ideas, shaping concepts, and finding clean ways to turn a vision into a real experience.</p></article>
+          <article class="card reveal"><div class="card-icon">↗</div><h3>Continuous learning</h3><p>Experimenting, improving, and building a stronger foundation one project at a time.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="work">
+      <div class="wrap">
+        <div class="section-head reveal"><div><div class="eyebrow">03 / Selected work</div><h2>Things in progress.</h2></div><p>Your projects deserve the spotlight. Replace these placeholders with real work, demos, and repository links.</p></div>
+        <div class="grid">
+          <article class="card project reveal"><div><div class="number">PROJECT_01</div><h3 style="margin-top:22px">Your next big idea</h3><p>A short description of a project you're proud of. Explain what it does and what you learned.</p></div><div class="soon">CASE STUDY · COMING SOON</div></article>
+          <article class="card project reveal"><div><div class="number">PROJECT_02</div><h3 style="margin-top:22px">A work in progress</h3><p>Showcase an experiment, a website, an app, or a tool you're currently developing.</p></div><div class="soon">BUILDING · IN PROGRESS</div></article>
+          <article class="card project reveal"><div><div class="number">PROJECT_03</div><h3 style="margin-top:22px">Open-source corner</h3><p>Link a GitHub repository and give visitors a reason to explore your code.</p></div><div class="soon">CODE · REPOSITORY LINK</div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="contact-panel reveal">
+          <div><div class="eyebrow">04 / Contact</div><h2>Have an idea?<br><span style="color:#a994ff">Let's connect.</span></h2><p>For collaborations, questions, or just a thoughtful conversation.</p></div>
+          <a class="btn primary" href="mailto:hello@example.com?subject=Hello%20theGOD">Email me ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap"><span>© <span id="year"></span> theGOD. Built with intention.</span><span>ANTISOCIAL BY NATURE · CREATIVE BY CHOICE</span></footer>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
